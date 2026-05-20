@@ -3,306 +3,151 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout - Siliq 925 Silver Jewellery</title>
+  <title>Checkout | SILIQ</title>
   <link rel="stylesheet" href="css/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <div class="top-bar">
-    <div class="container">
-      <span>Free Shipping on Orders Over $150</span>
-      <div>
-        <a href="account.html">My Account</a> |
-        <a href="wishlist.html">Wishlist</a> |
-        <a href="contact.html">Help</a>
-      </div>
-    </div>
-  </div>
+  <div class="preloader"><div class="preloader-content"><div class="preloader-logo">SILIQ</div><div class="preloader-line"></div></div></div>
+  <div class="cursor-follower"></div>
 
-  <!-- Header -->
   <header>
     <div class="container header-main">
       <a href="index.html" class="logo">S<span>ILIQ</span></a>
-      <nav>
-        <ul id="nav-menu">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="shop.html">Shop</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
+      <nav><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></nav>
       <div class="header-icons">
-        <a href="wishlist.html"><i class="far fa-heart"></i><span class="badge">0</span></a>
-        <a href="cart.html"><i class="fas fa-shopping-bag"></i><span class="badge cart-count">3</span></a>
+        <a href="wishlist.html"><i class="far fa-heart"></i><span class="badge wishlist-count">0</span></a>
+        <a href="cart.html"><i class="fas fa-shopping-bag"></i><span class="badge cart-count">0</span></a>
         <a href="account.html"><i class="far fa-user"></i></a>
       </div>
-      <div class="hamburger" id="hamburger">
-        <span></span><span></span><span></span>
-      </div>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
     </div>
   </header>
+  <div class="mobile-menu-overlay"><nav><ul>
+    <li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+  </ul></nav></div>
 
-  <!-- Page Header -->
-  <section class="page-header">
-    <div class="container">
+  <section class="page-header" style="background-image: url('https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=1600')">
+    <div class="page-header-content">
       <h1>Checkout</h1>
-      <div class="breadcrumb">
-        <a href="index.html">Home</a> / <a href="cart.html">Cart</a> / <span>Checkout</span>
-      </div>
+      <p class="breadcrumb"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / Checkout</p>
     </div>
   </section>
 
-
-  <!-- Checkout Section -->
   <section class="checkout-section">
     <div class="container">
-      <div class="checkout-layout">
-        <!-- Billing Details -->
-        <div>
-          <h2 style="margin-bottom: 30px;">Billing Details</h2>
+      <div class="checkout-grid">
+        <div class="checkout-form" data-reveal="left">
+          <h2>Shipping Information</h2>
           <form>
             <div class="form-row">
               <div class="form-group">
-                <label>First Name *</label>
-                <input type="text" required>
+                <label>First Name</label>
+                <input type="text" placeholder="First name" required>
               </div>
               <div class="form-group">
-                <label>Last Name *</label>
-                <input type="text" required>
+                <label>Last Name</label>
+                <input type="text" placeholder="Last name" required>
               </div>
             </div>
             <div class="form-group">
-              <label>Email Address *</label>
-              <input type="email" required>
+              <label>Email Address</label>
+              <input type="email" placeholder="your@email.com" required>
             </div>
             <div class="form-group">
-              <label>Phone Number *</label>
-              <input type="tel" required>
+              <label>Phone</label>
+              <input type="tel" placeholder="+1 (234) 567-890">
             </div>
             <div class="form-group">
-              <label>Country *</label>
+              <label>Address</label>
+              <input type="text" placeholder="Street address" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" placeholder="City" required>
+              </div>
+              <div class="form-group">
+                <label>Zip Code</label>
+                <input type="text" placeholder="Zip" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Country</label>
               <select required>
                 <option value="">Select Country</option>
                 <option>United States</option>
                 <option>United Kingdom</option>
                 <option>Canada</option>
                 <option>Australia</option>
-                <option>Germany</option>
-                <option>France</option>
                 <option>Greece</option>
               </select>
             </div>
-            <div class="form-group">
-              <label>Street Address *</label>
-              <input type="text" placeholder="House number and street name" required>
-            </div>
-            <div class="form-group">
-              <input type="text" placeholder="Apartment, suite, unit, etc. (optional)">
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>City *</label>
-                <input type="text" required>
-              </div>
-              <div class="form-group">
-                <label>State / Province *</label>
-                <input type="text" required>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Zip / Postal Code *</label>
-                <input type="text" required>
-              </div>
-              <div class="form-group">
-                <label>Phone *</label>
-                <input type="tel" required>
-              </div>
-            </div>
-            <div class="form-group" style="margin-top: 20px;">
-              <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                <input type="checkbox"> Ship to a different address?
-              </label>
-            </div>
-            <div class="form-group">
-              <label>Order Notes (optional)</label>
-              <textarea placeholder="Notes about your order, e.g. special notes for delivery" style="height: 100px;"></textarea>
-            </div>
-          </form>
 
-          <!-- Payment Method -->
-          <h2 style="margin: 40px 0 30px;">Payment Method</h2>
-          <div style="background: var(--gray); padding: 25px; border-radius: 5px; margin-bottom: 15px;">
-            <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 500;">
-              <input type="radio" name="payment" checked style="accent-color: var(--gold);"> Credit / Debit Card
-            </label>
-            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border);">
-              <div class="form-row">
-                <div class="form-group">
-                  <input type="text" placeholder="Card Number">
-                </div>
+            <h2 style="margin-top:50px;">Payment Details</h2>
+            <div class="form-group">
+              <label>Card Number</label>
+              <input type="text" placeholder="1234 5678 9012 3456" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="text" placeholder="MM/YY" required>
               </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <input type="text" placeholder="MM/YY">
-                </div>
-                <div class="form-group">
-                  <input type="text" placeholder="CVV">
-                </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="text" placeholder="123" required>
               </div>
             </div>
-          </div>
-          <div style="background: var(--gray); padding: 25px; border-radius: 5px; margin-bottom: 15px;">
-            <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 500;">
-              <input type="radio" name="payment" style="accent-color: var(--gold);"> PayPal
-            </label>
-          </div>
-          <div style="background: var(--gray); padding: 25px; border-radius: 5px;">
-            <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 500;">
-              <input type="radio" name="payment" style="accent-color: var(--gold);"> Bank Transfer
-            </label>
-          </div>
+            <button type="submit" class="btn btn-filled" style="width:100%;text-align:center;margin-top:20px;">Place Order</button>
+          </form>
         </div>
 
-
-        <!-- Order Summary -->
-        <div class="order-summary">
-          <h3 style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--border);">Your Order</h3>
-          
-          <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
-            <span>Product</span>
+        <div class="order-summary" data-reveal="right">
+          <h3>Order Summary</h3>
+          <div class="order-item">
+            <span>Celestial Moon Ring x1</span>
+            <span class="item-price">$89.00</span>
+          </div>
+          <div class="order-item">
+            <span>Infinity Pendant x1</span>
+            <span class="item-price">$125.00</span>
+          </div>
+          <div class="summary-row" style="margin-top:20px;">
+            <span>Subtotal</span>
+            <span>$214.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>Free</span>
+          </div>
+          <div class="summary-total">
             <span>Total</span>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border);">
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=100" alt="" style="width: 50px; height: 50px; object-fit: cover; border-radius: 3px;">
-              <div>
-                <p style="font-size: 0.85rem; font-weight: 500; color: var(--black);">Celestial Moon Ring</p>
-                <p style="font-size: 0.75rem;">x 1</p>
-              </div>
-            </div>
-            <span style="font-family: 'Montserrat', sans-serif; font-size: 0.9rem;">$89.00</span>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border);">
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=100" alt="" style="width: 50px; height: 50px; object-fit: cover; border-radius: 3px;">
-              <div>
-                <p style="font-size: 0.85rem; font-weight: 500; color: var(--black);">Infinity Pendant</p>
-                <p style="font-size: 0.75rem;">x 1</p>
-              </div>
-            </div>
-            <span style="font-family: 'Montserrat', sans-serif; font-size: 0.9rem;">$125.00</span>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border);">
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=100" alt="" style="width: 50px; height: 50px; object-fit: cover; border-radius: 3px;">
-              <div>
-                <p style="font-size: 0.85rem; font-weight: 500; color: var(--black);">Aurora Drop Earrings</p>
-                <p style="font-size: 0.75rem;">x 2</p>
-              </div>
-            </div>
-            <span style="font-family: 'Montserrat', sans-serif; font-size: 0.9rem;">$240.00</span>
-          </div>
-
-          <div style="padding: 15px 0; border-bottom: 1px solid var(--border);">
-            <div style="display: flex; justify-content: space-between; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; margin-bottom: 10px;">
-              <span>Subtotal</span>
-              <span>$454.00</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; margin-bottom: 10px;">
-              <span>Shipping</span>
-              <span style="color: var(--gold);">Free</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; font-family: 'Montserrat', sans-serif; font-size: 0.9rem;">
-              <span>Tax</span>
-              <span>$36.32</span>
-            </div>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; padding: 20px 0; font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700;">
-            <span>Total</span>
-            <span style="color: var(--gold);">$490.32</span>
-          </div>
-
-          <div style="margin-top: 10px;">
-            <label style="display: flex; align-items: flex-start; gap: 10px; font-family: 'Montserrat', sans-serif; font-size: 0.8rem; color: var(--text-light); cursor: pointer; margin-bottom: 20px;">
-              <input type="checkbox" style="margin-top: 3px; accent-color: var(--gold);" required>
-              I have read and agree to the <a href="#" style="color: var(--gold);">Terms & Conditions</a> and <a href="#" style="color: var(--gold);">Privacy Policy</a>
-            </label>
-            <button class="btn btn-primary" style="width: 100%; text-align: center;">Place Order</button>
-          </div>
-
-          <div style="margin-top: 20px; text-align: center;">
-            <p style="font-size: 0.8rem; margin-bottom: 10px;"><i class="fas fa-lock" style="color: var(--gold);"></i> Secure Checkout</p>
-            <p style="font-size: 0.75rem;">We accept:</p>
-            <div style="display: flex; justify-content: center; gap: 10px; margin-top: 8px; font-size: 1.5rem; color: var(--text-light);">
-              <i class="fab fa-cc-visa"></i>
-              <i class="fab fa-cc-mastercard"></i>
-              <i class="fab fa-cc-amex"></i>
-              <i class="fab fa-cc-paypal"></i>
-            </div>
+            <span>$214.00</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-
-  <!-- Footer -->
   <footer>
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-col">
-          <h4>S<span style="color: var(--gold);">ILIQ</span></h4>
-          <p>Crafting timeless 925 sterling silver jewellery for the modern woman. Each piece is a celebration of elegance, designed to be treasured forever.</p>
-          <div class="footer-social">
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-pinterest-p"></i></a>
-            <a href="#"><i class="fab fa-tiktok"></i></a>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="shop.html">Shop All</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="#">Size Guide</a></li>
-            <li><a href="#">Care Instructions</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Customer Care</h4>
-          <ul>
-            <li><a href="#">Shipping & Returns</a></li>
-            <li><a href="#">FAQ</a></li>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms & Conditions</a></li>
-            <li><a href="account.html">My Account</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Contact Us</h4>
-          <ul>
-            <li><a href="mailto:hello@siliq.com"><i class="far fa-envelope"></i> hello@siliq.com</a></li>
-            <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> +1 (234) 567-890</a></li>
-            <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Silver Street, NY</a></li>
-          </ul>
-        </div>
+        <div class="footer-col"><h4>S<span style="color:var(--gold);">ILIQ</span></h4><p>Crafting timeless 925 sterling silver jewellery for the modern woman.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="shop.html">Shop All</a></li><li><a href="about.html">Our Story</a></li></ul></div>
+        <div class="footer-col"><h4>Customer Care</h4><ul><li><a href="#">Shipping & Returns</a></li><li><a href="#">FAQ</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:hello@siliq.com"><i class="far fa-envelope"></i> hello@siliq.com</a></li></ul></div>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2024 Siliq. All Rights Reserved. Handcrafted with <i class="fas fa-heart" style="color: var(--gold);"></i></p>
-      </div>
+      <div class="footer-bottom"><p>&copy; <span class="copyright-year">2024</span> SILIQ. All Rights Reserved.</p></div>
     </div>
   </footer>
-
   <script src="js/main.js"></script>
 </body>
 </html>

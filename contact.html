@@ -3,211 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us - Siliq 925 Silver Jewellery</title>
+  <title>Contact | SILIQ Luxury Jewellery</title>
   <link rel="stylesheet" href="css/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <div class="top-bar">
-    <div class="container">
-      <span>Free Shipping on Orders Over $150</span>
-      <div>
-        <a href="account.html">My Account</a> |
-        <a href="wishlist.html">Wishlist</a> |
-        <a href="contact.html">Help</a>
-      </div>
-    </div>
-  </div>
+  <div class="preloader"><div class="preloader-content"><div class="preloader-logo">SILIQ</div><div class="preloader-line"></div></div></div>
+  <div class="cursor-follower"></div>
 
-  <!-- Header -->
   <header>
     <div class="container header-main">
       <a href="index.html" class="logo">S<span>ILIQ</span></a>
-      <nav>
-        <ul id="nav-menu">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="shop.html">Shop</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html" class="active">Contact</a></li>
-        </ul>
-      </nav>
+      <nav><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul></nav>
       <div class="header-icons">
-        <a href="wishlist.html"><i class="far fa-heart"></i><span class="badge">0</span></a>
+        <a href="wishlist.html"><i class="far fa-heart"></i><span class="badge wishlist-count">0</span></a>
         <a href="cart.html"><i class="fas fa-shopping-bag"></i><span class="badge cart-count">0</span></a>
         <a href="account.html"><i class="far fa-user"></i></a>
       </div>
-      <div class="hamburger" id="hamburger">
-        <span></span><span></span><span></span>
-      </div>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
     </div>
   </header>
+  <div class="mobile-menu-overlay"><nav><ul>
+    <li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+  </ul></nav></div>
 
-  <!-- Page Header -->
-  <section class="page-header">
-    <div class="container">
-      <h1>Contact Us</h1>
-      <div class="breadcrumb">
-        <a href="index.html">Home</a> / <span>Contact</span>
-      </div>
+  <section class="page-header" style="background-image: url('https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=1600')">
+    <div class="page-header-content">
+      <h1>Get in Touch</h1>
+      <p class="breadcrumb"><a href="index.html">Home</a> / Contact</p>
     </div>
   </section>
 
-
-  <!-- Contact Section -->
   <section class="contact-section">
     <div class="container">
-      <div class="contact-layout">
-        <!-- Contact Info -->
-        <div>
-          <h2 style="margin-bottom: 15px;">Get in Touch</h2>
-          <p style="margin-bottom: 40px;">We'd love to hear from you. Whether you have a question about our products, need help with an order, or want to collaborate — reach out to us.</p>
-
-          <div class="contact-info-card">
-            <i class="fas fa-map-marker-alt"></i>
-            <div>
-              <h4>Visit Our Store</h4>
-              <p>123 Silver Street, Suite 100<br>New York, NY 10001</p>
-            </div>
+      <div class="contact-grid">
+        <div class="contact-info" data-reveal="left">
+          <h2>We'd Love to Hear From You</h2>
+          <p>Whether you have a question about our collections, need help with sizing, or want to collaborate — our team is here to help.</p>
+          <div class="info-item">
+            <i class="far fa-envelope"></i>
+            <span>hello@siliq.com</span>
           </div>
-
-          <div class="contact-info-card">
+          <div class="info-item">
             <i class="fas fa-phone"></i>
-            <div>
-              <h4>Call Us</h4>
-              <p>+1 (234) 567-890<br>Mon - Fri: 9AM - 6PM</p>
-            </div>
+            <span>+1 (234) 567-890</span>
           </div>
-
-          <div class="contact-info-card">
-            <i class="fas fa-envelope"></i>
-            <div>
-              <h4>Email Us</h4>
-              <p>hello@siliq.com<br>support@siliq.com</p>
-            </div>
+          <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Silver Street, New York, NY 10001</span>
           </div>
-
-          <div class="contact-info-card">
-            <i class="fas fa-clock"></i>
-            <div>
-              <h4>Working Hours</h4>
-              <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 4:00 PM<br>Sunday: Closed</p>
-            </div>
-          </div>
-
-          <div style="margin-top: 30px;">
-            <h4 style="margin-bottom: 15px;">Follow Us</h4>
-            <div class="footer-social">
-              <a href="#" style="border-color: var(--border); color: var(--black-light);"><i class="fab fa-facebook-f"></i></a>
-              <a href="#" style="border-color: var(--border); color: var(--black-light);"><i class="fab fa-instagram"></i></a>
-              <a href="#" style="border-color: var(--border); color: var(--black-light);"><i class="fab fa-pinterest-p"></i></a>
-              <a href="#" style="border-color: var(--border); color: var(--black-light);"><i class="fab fa-tiktok"></i></a>
-            </div>
+          <div class="info-item">
+            <i class="far fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM EST</span>
           </div>
         </div>
-
-        <!-- Contact Form -->
-        <div class="contact-form">
-          <h2 style="margin-bottom: 30px;">Send Us a Message</h2>
+        <div class="contact-form" data-reveal="right">
           <form>
-            <div class="form-row">
-              <div class="form-group">
-                <label>First Name *</label>
-                <input type="text" placeholder="Your first name" required>
-              </div>
-              <div class="form-group">
-                <label>Last Name *</label>
-                <input type="text" placeholder="Your last name" required>
-              </div>
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="Full name" required>
             </div>
             <div class="form-group">
-              <label>Email Address *</label>
+              <label>Email Address</label>
               <input type="email" placeholder="your@email.com" required>
             </div>
             <div class="form-group">
-              <label>Phone Number</label>
-              <input type="tel" placeholder="+1 (234) 567-890">
+              <label>Subject</label>
+              <input type="text" placeholder="How can we help?">
             </div>
             <div class="form-group">
-              <label>Subject *</label>
-              <select required>
-                <option value="">Select a subject</option>
-                <option>Product Inquiry</option>
-                <option>Order Status</option>
-                <option>Returns & Exchanges</option>
-                <option>Custom Orders</option>
-                <option>Collaboration</option>
-                <option>Other</option>
-              </select>
+              <label>Message</label>
+              <textarea placeholder="Tell us more..." required></textarea>
             </div>
-            <div class="form-group">
-              <label>Message *</label>
-              <textarea placeholder="How can we help you?" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            <button type="submit" class="btn btn-filled">Send Message</button>
           </form>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Map Section -->
-  <section style="background: var(--gray); padding: 0;">
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-74.00425878428698!3d40.74076794379132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQ0JzI2LjgiTiA3NMKwMDAnMDguMSJX!5e0!3m2!1sen!2sus!4v1635959374395!5m2!1sen!2sus" width="100%" height="400" style="border:0; display: block;" allowfullscreen="" loading="lazy"></iframe>
-  </section>
-
-
-  <!-- Footer -->
   <footer>
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-col">
-          <h4>S<span style="color: var(--gold);">ILIQ</span></h4>
-          <p>Crafting timeless 925 sterling silver jewellery for the modern woman. Each piece is a celebration of elegance, designed to be treasured forever.</p>
-          <div class="footer-social">
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-pinterest-p"></i></a>
-            <a href="#"><i class="fab fa-tiktok"></i></a>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="shop.html">Shop All</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="#">Size Guide</a></li>
-            <li><a href="#">Care Instructions</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Customer Care</h4>
-          <ul>
-            <li><a href="#">Shipping & Returns</a></li>
-            <li><a href="#">FAQ</a></li>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms & Conditions</a></li>
-            <li><a href="account.html">My Account</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Contact Us</h4>
-          <ul>
-            <li><a href="mailto:hello@siliq.com"><i class="far fa-envelope"></i> hello@siliq.com</a></li>
-            <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> +1 (234) 567-890</a></li>
-            <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Silver Street, NY</a></li>
-          </ul>
-        </div>
+        <div class="footer-col"><h4>S<span style="color:var(--gold);">ILIQ</span></h4><p>Crafting timeless 925 sterling silver jewellery for the modern woman.</p><div class="footer-social"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-pinterest-p"></i></a></div></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="shop.html">Shop All</a></li><li><a href="about.html">Our Story</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Customer Care</h4><ul><li><a href="#">Shipping & Returns</a></li><li><a href="#">FAQ</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:hello@siliq.com"><i class="far fa-envelope"></i> hello@siliq.com</a></li></ul></div>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2024 Siliq. All Rights Reserved. Handcrafted with <i class="fas fa-heart" style="color: var(--gold);"></i></p>
-      </div>
+      <div class="footer-bottom"><p>&copy; <span class="copyright-year">2024</span> SILIQ. All Rights Reserved.</p></div>
     </div>
   </footer>
-
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -3,185 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Account - Siliq 925 Silver Jewellery</title>
+  <title>Account | SILIQ</title>
   <link rel="stylesheet" href="css/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <div class="top-bar">
-    <div class="container">
-      <span>Free Shipping on Orders Over $150</span>
-      <div>
-        <a href="account.html">My Account</a> |
-        <a href="wishlist.html">Wishlist</a> |
-        <a href="contact.html">Help</a>
-      </div>
-    </div>
-  </div>
+  <div class="preloader"><div class="preloader-content"><div class="preloader-logo">SILIQ</div><div class="preloader-line"></div></div></div>
+  <div class="cursor-follower"></div>
 
-  <!-- Header -->
   <header>
     <div class="container header-main">
       <a href="index.html" class="logo">S<span>ILIQ</span></a>
-      <nav>
-        <ul id="nav-menu">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="shop.html">Shop</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
+      <nav><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></nav>
       <div class="header-icons">
-        <a href="wishlist.html"><i class="far fa-heart"></i><span class="badge">0</span></a>
+        <a href="wishlist.html"><i class="far fa-heart"></i><span class="badge wishlist-count">0</span></a>
         <a href="cart.html"><i class="fas fa-shopping-bag"></i><span class="badge cart-count">0</span></a>
         <a href="account.html"><i class="far fa-user"></i></a>
       </div>
-      <div class="hamburger" id="hamburger">
-        <span></span><span></span><span></span>
-      </div>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
     </div>
   </header>
+  <div class="mobile-menu-overlay"><nav><ul>
+    <li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+  </ul></nav></div>
 
-  <!-- Page Header -->
-  <section class="page-header">
+  <section class="account-section" style="padding-top: 150px;">
     <div class="container">
-      <h1>My Account</h1>
-      <div class="breadcrumb">
-        <a href="index.html">Home</a> / <span>Account</span>
-      </div>
-    </div>
-  </section>
+      <div class="auth-container" data-reveal="up">
+        <div style="text-align:center; margin-bottom:40px;">
+          <h2 style="font-size:2.5rem; color:var(--white); letter-spacing:3px;">Welcome</h2>
+          <p style="font-family:var(--font-body); font-size:0.8rem; color:var(--text-secondary); margin-top:10px;">Sign in to your account or create a new one</p>
+        </div>
 
+        <div class="auth-tabs">
+          <button data-form="login-form" class="active">Sign In</button>
+          <button data-form="register-form">Register</button>
+        </div>
 
-  <!-- Account Section -->
-  <section class="account-section">
-    <div class="container">
-      <div class="auth-container">
-        <!-- Login -->
-        <div class="auth-box">
-          <h3>Login</h3>
-          <p style="margin-bottom: 25px;">Welcome back! Please enter your details.</p>
+        <div class="auth-form active" id="login-form">
           <form>
             <div class="form-group">
-              <label>Email Address *</label>
+              <label>Email Address</label>
               <input type="email" placeholder="your@email.com" required>
             </div>
             <div class="form-group">
-              <label>Password *</label>
+              <label>Password</label>
               <input type="password" placeholder="Enter your password" required>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
-              <label style="display: flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.8rem; cursor: pointer;">
-                <input type="checkbox" style="accent-color: var(--gold);"> Remember me
-              </label>
-              <a href="#" style="font-family: 'Montserrat', sans-serif; font-size: 0.8rem; color: var(--gold);">Forgot Password?</a>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%; text-align: center;">Login</button>
+            <button type="submit" class="btn btn-filled">Sign In</button>
+            <p class="form-footer"><a href="#">Forgot your password?</a></p>
           </form>
-          <div style="margin-top: 25px; text-align: center;">
-            <p style="font-size: 0.85rem; margin-bottom: 15px;">Or login with</p>
-            <div style="display: flex; gap: 10px;">
-              <button style="flex: 1; padding: 12px; background: #4267B2; color: white; border-radius: 3px; font-family: 'Montserrat', sans-serif; font-size: 0.8rem;"><i class="fab fa-facebook-f"></i> Facebook</button>
-              <button style="flex: 1; padding: 12px; background: #DB4437; color: white; border-radius: 3px; font-family: 'Montserrat', sans-serif; font-size: 0.8rem;"><i class="fab fa-google"></i> Google</button>
-            </div>
-          </div>
         </div>
 
-        <!-- Register -->
-        <div class="auth-box">
-          <h3>Create Account</h3>
-          <p style="margin-bottom: 25px;">Join the Siliq family and enjoy exclusive benefits.</p>
+        <div class="auth-form" id="register-form">
           <form>
-            <div class="form-row">
-              <div class="form-group">
-                <label>First Name *</label>
-                <input type="text" placeholder="First name" required>
-              </div>
-              <div class="form-group">
-                <label>Last Name *</label>
-                <input type="text" placeholder="Last name" required>
-              </div>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your full name" required>
             </div>
             <div class="form-group">
-              <label>Email Address *</label>
+              <label>Email Address</label>
               <input type="email" placeholder="your@email.com" required>
             </div>
             <div class="form-group">
-              <label>Password *</label>
-              <input type="password" placeholder="Min. 8 characters" required>
+              <label>Password</label>
+              <input type="password" placeholder="Create a password" required>
             </div>
             <div class="form-group">
-              <label>Confirm Password *</label>
-              <input type="password" placeholder="Re-enter password" required>
+              <label>Confirm Password</label>
+              <input type="password" placeholder="Confirm your password" required>
             </div>
-            <label style="display: flex; align-items: flex-start; gap: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.8rem; cursor: pointer; margin-bottom: 20px; color: var(--text-light);">
-              <input type="checkbox" style="margin-top: 3px; accent-color: var(--gold);" required>
-              I agree to the <a href="#" style="color: var(--gold);">Terms & Conditions</a> and <a href="#" style="color: var(--gold);">Privacy Policy</a>
-            </label>
-            <label style="display: flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.8rem; cursor: pointer; margin-bottom: 25px; color: var(--text-light);">
-              <input type="checkbox" style="accent-color: var(--gold);">
-              Subscribe to newsletter for exclusive offers
-            </label>
-            <button type="submit" class="btn btn-gold" style="width: 100%; text-align: center;">Create Account</button>
+            <button type="submit" class="btn btn-filled">Create Account</button>
+            <p class="form-footer">By registering, you agree to our <a href="#">Terms</a> & <a href="#">Privacy Policy</a></p>
           </form>
         </div>
       </div>
     </div>
   </section>
 
-
-  <!-- Footer -->
   <footer>
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-col">
-          <h4>S<span style="color: var(--gold);">ILIQ</span></h4>
-          <p>Crafting timeless 925 sterling silver jewellery for the modern woman. Each piece is a celebration of elegance, designed to be treasured forever.</p>
-          <div class="footer-social">
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-pinterest-p"></i></a>
-            <a href="#"><i class="fab fa-tiktok"></i></a>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="shop.html">Shop All</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="#">Size Guide</a></li>
-            <li><a href="#">Care Instructions</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Customer Care</h4>
-          <ul>
-            <li><a href="#">Shipping & Returns</a></li>
-            <li><a href="#">FAQ</a></li>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms & Conditions</a></li>
-            <li><a href="account.html">My Account</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Contact Us</h4>
-          <ul>
-            <li><a href="mailto:hello@siliq.com"><i class="far fa-envelope"></i> hello@siliq.com</a></li>
-            <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> +1 (234) 567-890</a></li>
-            <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Silver Street, NY</a></li>
-          </ul>
-        </div>
+        <div class="footer-col"><h4>S<span style="color:var(--gold);">ILIQ</span></h4><p>Crafting timeless 925 sterling silver jewellery for the modern woman.</p><div class="footer-social"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-pinterest-p"></i></a></div></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="shop.html">Shop All</a></li><li><a href="about.html">Our Story</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Customer Care</h4><ul><li><a href="#">Shipping & Returns</a></li><li><a href="#">FAQ</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:hello@siliq.com"><i class="far fa-envelope"></i> hello@siliq.com</a></li></ul></div>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2024 Siliq. All Rights Reserved. Handcrafted with <i class="fas fa-heart" style="color: var(--gold);"></i></p>
-      </div>
+      <div class="footer-bottom"><p>&copy; <span class="copyright-year">2024</span> SILIQ. All Rights Reserved.</p></div>
     </div>
   </footer>
-
   <script src="js/main.js"></script>
 </body>
 </html>
