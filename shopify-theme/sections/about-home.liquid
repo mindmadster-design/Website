@@ -1,0 +1,77 @@
+<section class="about-home">
+  <div class="container">
+    <div class="about-home-image">
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 600 }}"
+             alt="{{ section.settings.heading | escape }}"
+             loading="lazy"
+             width="600"
+             height="400">
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    <div class="about-home-text">
+      <h2>{{ section.settings.heading }}</h2>
+      {%- if section.settings.text_1 != blank -%}
+        <p>{{ section.settings.text_1 }}</p>
+      {%- endif -%}
+      {%- if section.settings.text_2 != blank -%}
+        <p>{{ section.settings.text_2 }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link }}" class="btn btn-outline" style="margin-top: 20px;">
+          {{ section.settings.button_label }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About (Home)",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Art of Silver"
+    },
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Paragraph 1",
+      "default": "At Siliq, we believe that jewellery is more than an accessory — it's an expression of who you are. Our 925 sterling silver collections are designed for the modern woman who appreciates elegance and craftsmanship."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Paragraph 2",
+      "default": "Every piece is carefully crafted by skilled artisans, combining traditional techniques with contemporary design to create jewellery that transcends time."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About (Home)"
+    }
+  ]
+}
+{% endschema %}

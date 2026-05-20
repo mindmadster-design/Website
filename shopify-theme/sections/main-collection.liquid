@@ -1,0 +1,92 @@
+{%- assign collection = collection -%}
+
+<section class="page-header">
+  <div class="container">
+    <h1>{{ collection.title }}</h1>
+    <div class="breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a> / <span>{{ collection.title }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="shop-section">
+  <div class="container">
+    <div class="shop-layout">
+      <!-- Sidebar Filters -->
+      <aside class="shop-sidebar">
+        <div class="filter-group">
+          <h4>Categories</h4>
+          {%- for link in linklists.main-menu.links -%}
+            {%- if link.type == 'collection_link' -%}
+              <label>
+                <a href="{{ link.url }}" style="color: inherit;">{{ link.title }}</a>
+              </label>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- for filter in collection.filters -%}
+          <div class="filter-group">
+            <h4>{{ filter.label }}</h4>
+            {%- for value in filter.values -%}
+              <label>
+                <input type="checkbox"
+                       {% if value.active %}checked{% endif %}
+                       onchange="window.location.href='{{ value.url }}'">
+                {{ value.label }} ({{ value.count }})
+              </label>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </aside>
+
+      <!-- Products Main -->
+      <div class="shop-main">
+        <div class="shop-toolbar">
+          <span class="results-count">{{ collection.products_count }} products</span>
+          <select onchange="window.location.href=this.value;">
+            <option value="{{ collection.url }}?sort_by=manual" {% if collection.sort_by == 'manual' %}selected{% endif %}>Sort by: Featured</option>
+            <option value="{{ collection.url }}?sort_by=price-ascending" {% if collection.sort_by == 'price-ascending' %}selected{% endif %}>Price: Low to High</option>
+            <option value="{{ collection.url }}?sort_by=price-descending" {% if collection.sort_by == 'price-descending' %}selected{% endif %}>Price: High to Low</option>
+            <option value="{{ collection.url }}?sort_by=created-descending" {% if collection.sort_by == 'created-descending' %}selected{% endif %}>Newest First</option>
+            <option value="{{ collection.url }}?sort_by=best-selling" {% if collection.sort_by == 'best-selling' %}selected{% endif %}>Best Selling</option>
+          </select>
+        </div>
+
+        <div class="products-grid">
+          {%- paginate collection.products by section.settings.products_per_page -%}
+            {%- for product in collection.products -%}
+              {% render 'product-card', product: product %}
+            {%- endfor -%}
+          {%- endpaginate -%}
+        </div>
+
+        {%- paginate collection.products by section.settings.products_per_page -%}
+          {%- if paginate.pages > 1 -%}
+            <div style="text-align: center; margin-top: 50px;">
+              {{ paginate | default_pagination }}
+            </div>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Page",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

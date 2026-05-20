@@ -1,0 +1,58 @@
+<header>
+  <div class="container header-main">
+    <a href="{{ routes.root_url }}" class="logo">
+      {%- if settings.logo != blank -%}
+        <img src="{{ settings.logo | image_url: width: settings.logo_width }}"
+             alt="{{ shop.name }}"
+             width="{{ settings.logo_width }}"
+             loading="eager">
+      {%- else -%}
+        S<span>ILIQ</span>
+      {%- endif -%}
+    </a>
+
+    <nav>
+      <ul id="nav-menu">
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            <a href="{{ link.url }}"
+               {% if link.active %}class="active"{% endif %}>
+              {{ link.title }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header-icons">
+      <a href="/pages/wishlist">
+        <i class="far fa-heart"></i>
+      </a>
+      <a href="{{ routes.cart_url }}">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge cart-count">{{ cart.item_count }}</span>
+      </a>
+      <a href="{{ routes.account_url }}">
+        <i class="far fa-user"></i>
+      </a>
+    </div>
+
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

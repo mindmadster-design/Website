@@ -1,0 +1,47 @@
+<div class="product-card">
+  <div class="product-image">
+    {%- if product.compare_at_price > product.price -%}
+      <span class="product-badge badge-sale">Sale</span>
+    {%- elsif product.tags contains 'new' -%}
+      <span class="product-badge badge-new">New</span>
+    {%- endif -%}
+
+    <a href="{{ product.url }}">
+      {%- if product.featured_image -%}
+        <img src="{{ product.featured_image | image_url: width: 400 }}"
+             alt="{{ product.featured_image.alt | escape }}"
+             loading="lazy"
+             width="400"
+             height="400">
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </a>
+
+    <div class="product-actions">
+      <button title="Add to Wishlist" data-product-id="{{ product.id }}">
+        <i class="far fa-heart"></i>
+      </button>
+      <button title="Quick View" data-product-url="{{ product.url }}">
+        <i class="far fa-eye"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="product-info">
+    <h4><a href="{{ product.url }}">{{ product.title }}</a></h4>
+    <div class="product-rating">
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+    </div>
+    <div class="product-price">
+      {%- if product.compare_at_price > product.price -%}
+        <span class="old-price">{{ product.compare_at_price | money }}</span>
+      {%- endif -%}
+      {{ product.price | money }}
+    </div>
+  </div>
+</div>

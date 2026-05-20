@@ -1,0 +1,131 @@
+<section class="hero">
+  {%- for block in section.blocks -%}
+    <div class="hero-slide{% if forloop.first %} active{% endif %}" {{ block.shopify_attributes }}
+      style="background: {% if block.settings.image %}url('{{ block.settings.image | image_url: width: 1600 }}'){% else %}var(--pink-light){% endif %} center/cover no-repeat;">
+      <div class="overlay"></div>
+      <div class="hero-content">
+        {%- if block.settings.heading != blank -%}
+          <h1>{{ block.settings.heading }}</h1>
+        {%- endif -%}
+        {%- if block.settings.subheading != blank -%}
+          <p>{{ block.settings.subheading }}</p>
+        {%- endif -%}
+        {%- if block.settings.button_label != blank -%}
+          <a href="{{ block.settings.button_link }}" class="btn {{ block.settings.button_style }}">
+            {{ block.settings.button_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endfor -%}
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="hero-nav">
+      {%- for block in section.blocks -%}
+        <span class="dot{% if forloop.first %} active{% endif %}" data-slide="{{ forloop.index0 }}"></span>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero Slider",
+  "tag": "section",
+  "class": "hero-section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "slide_speed",
+      "label": "Auto-play speed (seconds)",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "unit": "s"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background Image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Timeless Elegance"
+        },
+        {
+          "type": "textarea",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "Discover our exquisite collection of 925 sterling silver jewellery, handcrafted for the modern woman."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Shop Collection"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button Style",
+          "options": [
+            { "value": "btn-primary", "label": "Black" },
+            { "value": "btn-gold", "label": "Gold" },
+            { "value": "btn-outline", "label": "Outline" }
+          ],
+          "default": "btn-primary"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Slider",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "Timeless Elegance",
+            "subheading": "Discover our exquisite collection of 925 sterling silver jewellery, handcrafted for the modern woman.",
+            "button_label": "Shop Collection",
+            "button_style": "btn-primary"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "New Arrivals",
+            "subheading": "Explore our latest designs featuring delicate silver pieces adorned with precious stones.",
+            "button_label": "Explore Now",
+            "button_style": "btn-gold"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "925 Silver Collection",
+            "subheading": "Pure elegance meets craftsmanship. Every piece tells a story of beauty and sophistication.",
+            "button_label": "View All",
+            "button_style": "btn-outline"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

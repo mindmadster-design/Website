@@ -1,0 +1,106 @@
+{
+  "general": {
+    "wishlist": "Wishlist",
+    "help": "Help",
+    "search": "Search",
+    "continue_shopping": "Continue Shopping",
+    "view_all": "View All",
+    "add_to_cart": "Add to Cart",
+    "sold_out": "Sold Out",
+    "sale": "Sale",
+    "new": "New",
+    "quantity": "Quantity",
+    "remove": "Remove"
+  },
+  "accessibility": {
+    "skip_to_text": "Skip to content",
+    "close": "Close"
+  },
+  "customer": {
+    "account": {
+      "title": "My Account"
+    },
+    "login": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "forgot_password": "Forgot Password?",
+      "sign_in": "Sign In",
+      "remember_me": "Remember me"
+    },
+    "register": {
+      "title": "Create Account",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create Account"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "sku": "SKU",
+      "vendor": "Brand",
+      "type": "Category",
+      "tags": "Tags",
+      "description": "Description",
+      "details": "Details",
+      "reviews": "Reviews"
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "Our Collection",
+      "no_matches": "No products match your selection.",
+      "products_count": "{{ count }} products",
+      "sort_by": "Sort by"
+    },
+    "sorting": {
+      "featured": "Featured",
+      "price_ascending": "Price: Low to High",
+      "price_descending": "Price: High to Low",
+      "date_descending": "Newest First",
+      "best_selling": "Best Selling"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Shopping Cart",
+      "empty": "Your cart is empty",
+      "empty_description": "Looks like you haven't added any items to your cart yet.",
+      "start_shopping": "Start Shopping",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "total": "Total",
+      "checkout": "Proceed to Checkout",
+      "continue_shopping": "Continue Shopping",
+      "calculated_at_checkout": "Calculated at checkout",
+      "free": "Free",
+      "coupon_placeholder": "Coupon Code",
+      "apply": "Apply",
+      "remove": "Remove"
+    }
+  },
+  "contact": {
+    "form": {
+      "title": "Send Us a Message",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "message": "Message",
+      "submit": "Send Message",
+      "success": "Message sent successfully!"
+    }
+  },
+  "newsletter": {
+    "label": "Email",
+    "success": "Thank you for subscribing!",
+    "button_label": "Subscribe"
+  }
+}

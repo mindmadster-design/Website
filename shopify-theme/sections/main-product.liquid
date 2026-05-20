@@ -1,0 +1,136 @@
+<section class="product-detail">
+  <div class="container">
+    <div class="breadcrumb" style="margin-bottom: 30px;">
+      <a href="{{ routes.root_url }}">Home</a> /
+      <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a> /
+      <span>{{ product.title }}</span>
+    </div>
+
+    <div class="product-detail-layout">
+      <!-- Product Gallery -->
+      <div class="product-gallery">
+        {%- if product.featured_image -%}
+          <img src="{{ product.featured_image | image_url: width: 800 }}"
+               alt="{{ product.featured_image.alt | escape }}"
+               class="main-image"
+               id="mainImage">
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg main-image' }}
+        {%- endif -%}
+
+        {%- if product.images.size > 1 -%}
+          <div class="thumbs">
+            {%- for image in product.images -%}
+              <img src="{{ image | image_url: width: 200 }}"
+                   alt="{{ image.alt | escape }}"
+                   class="{% if forloop.first %}active{% endif %}"
+                   onclick="changeImage(this)"
+                   data-full="{{ image | image_url: width: 800 }}">
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-detail-info">
+        <h1>{{ product.title }}</h1>
+
+        {%- if product.metafields.reviews.rating.value -%}
+          <div class="product-rating" style="margin-bottom: 15px;">
+            {%- for i in (1..5) -%}
+              {%- if i <= product.metafields.reviews.rating.value -%}
+                <i class="fas fa-star"></i>
+              {%- else -%}
+                <i class="far fa-star"></i>
+              {%- endif -%}
+            {%- endfor -%}
+            <span style="font-family: var(--font-body); font-size: 0.85rem; color: #666; margin-left: 10px;">
+              ({{ product.metafields.reviews.rating_count.value }} Reviews)
+            </span>
+          </div>
+        {%- endif -%}
+
+        <div class="price">
+          {%- if product.compare_at_price > product.price -%}
+            <span class="old-price">{{ product.compare_at_price | money }}</span>
+          {%- endif -%}
+          {{ product.price | money }}
+        </div>
+
+        <div class="description">
+          {{ product.description }}
+        </div>
+
+        {%- form 'product', product, id: 'product-form', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+          {%- for option in product.options_with_values -%}
+            <div class="product-options">
+              <label>{{ option.name }}</label>
+              <select name="options[{{ option.name }}]" id="Option-{{ forloop.index }}">
+                {%- for value in option.values -%}
+                  <option value="{{ value }}" {% if option.selected_value == value %}selected{% endif %}>
+                    {{ value }}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endfor -%}
+
+          <div class="quantity-selector">
+            <label style="font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px;">Quantity</label>
+            <button type="button" onclick="decreaseQty()">-</button>
+            <input type="number" name="quantity" value="1" min="1" id="qty">
+            <button type="button" onclick="increaseQty()">+</button>
+          </div>
+
+          <div class="product-detail-actions">
+            <button type="submit" class="btn btn-primary"
+              {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+              {%- if product.selected_or_first_available_variant.available -%}
+                Add to Cart
+              {%- else -%}
+                Sold Out
+              {%- endif -%}
+            </button>
+          </div>
+        {%- endform -%}
+
+        <div class="product-meta">
+          {%- if product.vendor != blank -%}
+            <p><span>Brand:</span> {{ product.vendor }}</p>
+          {%- endif -%}
+          <p><span>SKU:</span> {{ product.selected_or_first_available_variant.sku }}</p>
+          {%- if product.type != blank -%}
+            <p><span>Category:</span> {{ product.type }}</p>
+          {%- endif -%}
+          <p><span>Material:</span> 925 Sterling Silver</p>
+          {%- if product.tags.size > 0 -%}
+            <p><span>Tags:</span> {{ product.tags | join: ', ' }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Details",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_sku",
+      "label": "Show SKU",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show Vendor",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

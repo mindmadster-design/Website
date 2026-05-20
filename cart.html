@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - Siliq 925 Silver Jewellery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader">
+    <div class="preloader-logo">S<span>ILIQ</span></div>
+  </div>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <span>Free Shipping on Orders Over $150</span>
+      <div>
+        <a href="account.html">My Account</a> |
+        <a href="wishlist.html">Wishlist</a> |
+        <a href="contact.html">Help</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-main">
+      <a href="index.html" class="logo">S<span>ILIQ</span></a>
+      <nav>
+        <ul id="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-icons">
+        <a href="wishlist.html"><i class="far fa-heart"></i><span class="badge">0</span></a>
+        <a href="cart.html"><i class="fas fa-shopping-bag"></i><span class="badge cart-count">3</span></a>
+        <a href="account.html"><i class="far fa-user"></i></a>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Shopping Cart</h1>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span>Cart</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Cart Section -->
+  <section class="cart-section" data-reveal="up">
+    <div class="container">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="cart-item-info">
+                <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=200" alt="Celestial Moon Ring">
+                <div>
+                  <h4>Celestial Moon Ring</h4>
+                  <p>Size: 7 | Silver</p>
+                </div>
+              </div>
+            </td>
+            <td style="font-family: 'Montserrat', sans-serif; font-size: 0.95rem;">$89.00</td>
+            <td>
+              <div class="quantity-selector" style="margin-bottom: 0;">
+                <button>-</button>
+                <input type="number" value="1" min="1">
+                <button>+</button>
+              </div>
+            </td>
+            <td style="font-family: 'Montserrat', sans-serif; font-size: 0.95rem; font-weight: 600;">$89.00</td>
+            <td><button style="background: none; color: var(--text-light); font-size: 1.1rem;"><i class="fas fa-times"></i></button></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="cart-item-info">
+                <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=200" alt="Infinity Pendant">
+                <div>
+                  <h4>Infinity Pendant</h4>
+                  <p>Chain Length: 18" | Silver</p>
+                </div>
+              </div>
+            </td>
+            <td style="font-family: 'Montserrat', sans-serif; font-size: 0.95rem;">$125.00</td>
+            <td>
+              <div class="quantity-selector" style="margin-bottom: 0;">
+                <button>-</button>
+                <input type="number" value="1" min="1">
+                <button>+</button>
+              </div>
+            </td>
+            <td style="font-family: 'Montserrat', sans-serif; font-size: 0.95rem; font-weight: 600;">$125.00</td>
+            <td><button style="background: none; color: var(--text-light); font-size: 1.1rem;"><i class="fas fa-times"></i></button></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="cart-item-info">
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=200" alt="Aurora Drop Earrings">
+                <div>
+                  <h4>Aurora Drop Earrings</h4>
+                  <p>Style: Drop | Silver</p>
+                </div>
+              </div>
+            </td>
+            <td style="font-family: 'Montserrat', sans-serif; font-size: 0.95rem;">$120.00</td>
+            <td>
+              <div class="quantity-selector" style="margin-bottom: 0;">
+                <button>-</button>
+                <input type="number" value="2" min="1">
+                <button>+</button>
+              </div>
+            </td>
+            <td style="font-family: 'Montserrat', sans-serif; font-size: 0.95rem; font-weight: 600;">$240.00</td>
+            <td><button style="background: none; color: var(--text-light); font-size: 1.1rem;"><i class="fas fa-times"></i></button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="cart-summary">
+        <div>
+          <div style="display: flex; gap: 10px;">
+            <input type="text" placeholder="Coupon Code" style="flex: 1; padding: 12px 15px; border: 1px solid var(--border); font-family: 'Montserrat', sans-serif; font-size: 0.9rem;">
+            <button class="btn btn-outline" style="padding: 12px 25px;">Apply</button>
+          </div>
+          <a href="shop.html" style="display: inline-block; margin-top: 20px; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; color: var(--gold);"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+        </div>
+        <div class="cart-totals">
+          <h3>Cart Totals</h3>
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span>$454.00</span>
+          </div>
+          <div class="total-row">
+            <span>Shipping</span>
+            <span style="color: var(--gold);">Free</span>
+          </div>
+          <div class="total-row">
+            <span>Tax</span>
+            <span>$36.32</span>
+          </div>
+          <div class="total-row grand-total">
+            <span>Total</span>
+            <span>$490.32</span>
+          </div>
+          <a href="checkout.html" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: 20px;">Proceed to Checkout</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>S<span style="color: var(--gold);">ILIQ</span></h4>
+          <p>Crafting timeless 925 sterling silver jewellery for the modern woman. Each piece is a celebration of elegance, designed to be treasured forever.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="shop.html">Shop All</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">Care Instructions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="account.html">My Account</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul>
+            <li><a href="mailto:hello@siliq.com"><i class="far fa-envelope"></i> hello@siliq.com</a></li>
+            <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> +1 (234) 567-890</a></li>
+            <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Silver Street, NY</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span class="copyright-year">2024</span> Siliq. All Rights Reserved. Handcrafted with <i class="fas fa-heart" style="color: var(--gold);"></i></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

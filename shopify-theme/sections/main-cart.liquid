@@ -1,0 +1,104 @@
+<section class="page-header">
+  <div class="container">
+    <h1>Shopping Cart</h1>
+    <div class="breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a> / <span>Cart</span>
+    </div>
+  </div>
+</section>
+
+<section class="cart-section">
+  <div class="container">
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" id="cart-form">
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for item in cart.items -%}
+              <tr>
+                <td>
+                  <div class="cart-item-info">
+                    {%- if item.image -%}
+                      <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}">
+                    {%- endif -%}
+                    <div>
+                      <h4><a href="{{ item.url }}">{{ item.product.title }}</a></h4>
+                      <p>{{ item.variant.title | replace: 'Default Title', '' }}</p>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-family: var(--font-body); font-size: 0.95rem;">{{ item.price | money }}</td>
+                <td>
+                  <div class="quantity-selector" style="margin-bottom: 0;">
+                    <button type="button" onclick="updateCartQty('{{ item.key }}', {{ item.quantity | minus: 1 }})">-</button>
+                    <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" data-key="{{ item.key }}">
+                    <button type="button" onclick="updateCartQty('{{ item.key }}', {{ item.quantity | plus: 1 }})">+</button>
+                  </div>
+                </td>
+                <td style="font-family: var(--font-body); font-size: 0.95rem; font-weight: 600;">{{ item.line_price | money }}</td>
+                <td>
+                  <a href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity=0" style="color: var(--text-light); font-size: 1.1rem;">
+                    <i class="fas fa-times"></i>
+                  </a>
+                </td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+
+        <div class="cart-summary">
+          <div>
+            <div style="display: flex; gap: 10px;">
+              <input type="text" name="discount" placeholder="Coupon Code" style="flex: 1; padding: 12px 15px; border: 1px solid var(--border); font-family: var(--font-body); font-size: 0.9rem;">
+              <button type="button" class="btn btn-outline" style="padding: 12px 25px;">Apply</button>
+            </div>
+            <a href="{{ routes.all_products_collection_url }}" style="display: inline-block; margin-top: 20px; font-family: var(--font-body); font-size: 0.85rem; color: var(--gold);">
+              <i class="fas fa-arrow-left"></i> Continue Shopping
+            </a>
+          </div>
+          <div class="cart-totals">
+            <h3>Cart Totals</h3>
+            <div class="total-row">
+              <span>Subtotal</span>
+              <span>{{ cart.total_price | money }}</span>
+            </div>
+            <div class="total-row">
+              <span>Shipping</span>
+              <span style="color: var(--gold);">Calculated at checkout</span>
+            </div>
+            <div class="total-row grand-total">
+              <span>Total</span>
+              <span>{{ cart.total_price | money }}</span>
+            </div>
+            <button type="submit" name="checkout" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: 20px;">
+              Proceed to Checkout
+            </button>
+          </div>
+        </div>
+      </form>
+    {%- else -%}
+      <div style="text-align: center; padding: 80px 0;">
+        <i class="fas fa-shopping-bag" style="font-size: 4rem; color: var(--silver); margin-bottom: 20px;"></i>
+        <h2 style="margin-bottom: 15px;">Your Cart is Empty</h2>
+        <p style="margin-bottom: 30px;">Looks like you haven't added any items to your cart yet.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">Start Shopping</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Page",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

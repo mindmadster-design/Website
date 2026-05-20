@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_sku": true,
+        "show_vendor": true
+      }
+    },
+    "related_products": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "You May Also Like",
+        "subheading": "",
+        "products_to_show": 4,
+        "show_view_all": false
+      }
+    }
+  },
+  "order": ["main", "related_products"]
+}
