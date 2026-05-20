@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Celestial Moon Ring - Siliq 925 Silver Jewellery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <span>Free Shipping on Orders Over $150</span>
+      <div>
+        <a href="account.html">My Account</a> |
+        <a href="wishlist.html">Wishlist</a> |
+        <a href="contact.html">Help</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-main">
+      <a href="index.html" class="logo">S<span>ILIQ</span></a>
+      <nav>
+        <ul id="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html" class="active">Shop</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-icons">
+        <a href="wishlist.html"><i class="far fa-heart"></i><span class="badge">0</span></a>
+        <a href="cart.html"><i class="fas fa-shopping-bag"></i><span class="badge cart-count">0</span></a>
+        <a href="account.html"><i class="far fa-user"></i></a>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span>Celestial Moon Ring</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Detail -->
+  <section class="product-detail">
+    <div class="container">
+      <div class="product-detail-layout">
+        <!-- Product Gallery -->
+        <div class="product-gallery">
+          <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=800" alt="Celestial Moon Ring" class="main-image" id="mainImage">
+          <div class="thumbs">
+            <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=200" alt="View 1" class="active" onclick="changeImage(this)">
+            <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=200" alt="View 2" onclick="changeImage(this)">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200" alt="View 3" onclick="changeImage(this)">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=200" alt="View 4" onclick="changeImage(this)">
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-detail-info">
+          <h1>Celestial Moon Ring</h1>
+          <div class="product-rating" style="margin-bottom: 15px;">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span style="font-family: 'Montserrat', sans-serif; font-size: 0.85rem; color: #666; margin-left: 10px;">(24 Reviews)</span>
+          </div>
+          <div class="price">$89.00</div>
+          <div class="description">
+            <p>Embrace the magic of the night sky with our Celestial Moon Ring. Crafted from premium 925 sterling silver, this exquisite ring features a delicate crescent moon design adorned with shimmering cubic zirconia stones.</p>
+            <p style="margin-top: 10px;">Perfect for everyday elegance or as a meaningful gift, this ring symbolizes new beginnings and feminine energy.</p>
+          </div>
+
+          <div class="product-options">
+            <label>Ring Size</label>
+            <select>
+              <option>Select Size</option>
+              <option>5</option>
+              <option>6</option>
+              <option>7</option>
+              <option>8</option>
+              <option>9</option>
+            </select>
+          </div>
+
+          <div class="quantity-selector">
+            <label style="font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px;">Quantity</label>
+            <button onclick="decreaseQty()">-</button>
+            <input type="number" value="1" min="1" id="qty">
+            <button onclick="increaseQty()">+</button>
+          </div>
+
+          <div class="product-detail-actions">
+            <button class="btn btn-primary" onclick="addToCart()">Add to Cart</button>
+            <button class="btn btn-outline" onclick="addToWishlist()"><i class="far fa-heart"></i> Wishlist</button>
+          </div>
+
+          <div class="product-meta">
+            <p><span>SKU:</span> SLQ-RNG-001</p>
+            <p><span>Category:</span> Rings</p>
+            <p><span>Material:</span> 925 Sterling Silver</p>
+            <p><span>Stone:</span> Cubic Zirconia</p>
+            <p><span>Tags:</span> Moon, Celestial, Silver Ring, Gift</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Product Tabs -->
+  <section style="padding: 60px 0; background: var(--gray);">
+    <div class="container">
+      <div style="display: flex; gap: 30px; border-bottom: 2px solid var(--border); margin-bottom: 30px;">
+        <button class="tab-btn active" onclick="showTab('description')" style="padding: 15px 25px; background: none; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--gold); margin-bottom: -2px; color: var(--black);">Description</button>
+        <button class="tab-btn" onclick="showTab('details')" style="padding: 15px 25px; background: none; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light);">Details</button>
+        <button class="tab-btn" onclick="showTab('reviews')" style="padding: 15px 25px; background: none; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light);">Reviews (24)</button>
+      </div>
+
+      <div id="tab-description" class="tab-content">
+        <h3 style="margin-bottom: 15px;">Celestial Moon Ring</h3>
+        <p>Inspired by the ethereal beauty of the crescent moon, this stunning ring is a testament to Siliq's commitment to fine craftsmanship. Each piece is meticulously handcrafted from genuine 925 sterling silver, ensuring lasting beauty and durability.</p>
+        <p style="margin-top: 15px;">The crescent moon design is delicately set with premium cubic zirconia stones that catch the light beautifully, creating a subtle sparkle that enhances any outfit. Whether worn alone or stacked with other Siliq rings, the Celestial Moon Ring adds an air of mystery and elegance.</p>
+        <ul style="margin-top: 20px; padding-left: 20px; list-style: disc;">
+          <li style="margin-bottom: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--text-light);">Genuine 925 Sterling Silver</li>
+          <li style="margin-bottom: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--text-light);">Premium Cubic Zirconia stones</li>
+          <li style="margin-bottom: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--text-light);">Hypoallergenic & Nickel-free</li>
+          <li style="margin-bottom: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--text-light);">Comes in luxury gift box</li>
+          <li style="margin-bottom: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--text-light);">Certificate of authenticity included</li>
+        </ul>
+      </div>
+
+      <div id="tab-details" class="tab-content" style="display: none;">
+        <table style="width: 100%; max-width: 500px; border-collapse: collapse;">
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 12px 0; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 600;">Material</td>
+            <td style="padding: 12px 0; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--text-light);">925 Sterling Silver</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 12px 0; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 600;">Stone</td>
+            <td style="padding: 12px 0; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--text-light);">Cubic Zirconia</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 12px 0; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 600;">Weight</td>
+            <td style="padding: 12px 0; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--text-light);">3.2g</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 12px 0; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 600;">Width</td>
+            <td style="padding: 12px 0; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--text-light);">2mm band</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 12px 0; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 600;">Finish</td>
+            <td style="padding: 12px 0; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--text-light);">High Polish</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px 0; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 600;">Packaging</td>
+            <td style="padding: 12px 0; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--text-light);">Luxury Gift Box</td>
+          </tr>
+        </table>
+      </div>
+
+      <div id="tab-reviews" class="tab-content" style="display: none;">
+        <div style="margin-bottom: 30px; padding-bottom: 30px; border-bottom: 1px solid var(--border);">
+          <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+            <strong style="font-family: 'Montserrat', sans-serif; font-size: 0.9rem;">Anna S.</strong>
+            <span style="color: var(--gold);"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+          </div>
+          <p>"Absolutely stunning ring! The silver quality is amazing and the zirconia stones sparkle beautifully. I get compliments every time I wear it."</p>
+        </div>
+        <div style="margin-bottom: 30px; padding-bottom: 30px; border-bottom: 1px solid var(--border);">
+          <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+            <strong style="font-family: 'Montserrat', sans-serif; font-size: 0.9rem;">Maria K.</strong>
+            <span style="color: var(--gold);"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+          </div>
+          <p>"Bought this as a gift for my sister and she absolutely loved it. The packaging was beautiful and the ring itself is even more stunning in person."</p>
+        </div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+            <strong style="font-family: 'Montserrat', sans-serif; font-size: 0.9rem;">Lisa T.</strong>
+            <span style="color: var(--gold);"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span>
+          </div>
+          <p>"Beautiful design and great quality. Only giving 4 stars because delivery took a bit longer than expected, but the ring itself is perfect."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Related Products -->
+  <section class="featured" style="padding: 80px 0;">
+    <div class="container">
+      <div class="section-title">
+        <h2>You May Also Like</h2>
+      </div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=400" alt="Infinity Pendant">
+            <div class="product-actions">
+              <button title="Add to Wishlist"><i class="far fa-heart"></i></button>
+              <button title="Quick View"><i class="far fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <h4><a href="product.html">Infinity Pendant</a></h4>
+            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+            <div class="product-price">$125.00</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400" alt="Aurora Drop Earrings">
+            <div class="product-actions">
+              <button title="Add to Wishlist"><i class="far fa-heart"></i></button>
+              <button title="Quick View"><i class="far fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <h4><a href="product.html">Aurora Drop Earrings</a></h4>
+            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="product-price">$120.00</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400" alt="Serpent Chain Bracelet">
+            <div class="product-actions">
+              <button title="Add to Wishlist"><i class="far fa-heart"></i></button>
+              <button title="Quick View"><i class="far fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <h4><a href="product.html">Serpent Chain Bracelet</a></h4>
+            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+            <div class="product-price">$98.00</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1515562141589-67f0d7d12e5f?w=400" alt="Pearl Drop Necklace">
+            <div class="product-actions">
+              <button title="Add to Wishlist"><i class="far fa-heart"></i></button>
+              <button title="Quick View"><i class="far fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <h4><a href="product.html">Pearl Drop Necklace</a></h4>
+            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="product-price">$175.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>S<span style="color: var(--gold);">ILIQ</span></h4>
+          <p>Crafting timeless 925 sterling silver jewellery for the modern woman. Each piece is a celebration of elegance, designed to be treasured forever.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="shop.html">Shop All</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">Care Instructions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="account.html">My Account</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul>
+            <li><a href="mailto:hello@siliq.com"><i class="far fa-envelope"></i> hello@siliq.com</a></li>
+            <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> +1 (234) 567-890</a></li>
+            <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Silver Street, NY</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Siliq. All Rights Reserved. Handcrafted with <i class="fas fa-heart" style="color: var(--gold);"></i></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
