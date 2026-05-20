@@ -1,0 +1,148 @@
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>
+          {%- if settings.logo != blank -%}
+            <img src="{{ settings.logo | image_url: width: 120 }}"
+                 alt="{{ shop.name }}" width="120">
+          {%- else -%}
+            S<span style="color: var(--gold);">ILIQ</span>
+          {%- endif -%}
+        </h4>
+        <p>{{ section.settings.about_text }}</p>
+        <div class="footer-social">
+          {%- if settings.social_facebook != blank -%}
+            <a href="{{ settings.social_facebook }}" target="_blank" rel="noopener">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+          {%- endif -%}
+          {%- if settings.social_instagram != blank -%}
+            <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">
+              <i class="fab fa-instagram"></i>
+            </a>
+          {%- endif -%}
+          {%- if settings.social_pinterest != blank -%}
+            <a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener">
+              <i class="fab fa-pinterest-p"></i>
+            </a>
+          {%- endif -%}
+          {%- if settings.social_tiktok != blank -%}
+            <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener">
+              <i class="fab fa-tiktok"></i>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+
+      {%- for block in section.blocks -%}
+        <div class="footer-col" {{ block.shopify_attributes }}>
+          <h4>{{ block.settings.title }}</h4>
+          {%- if block.type == 'menu' -%}
+            <ul>
+              {%- for link in linklists[block.settings.menu].links -%}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- elsif block.type == 'text' -%}
+            <ul>
+              {%- if block.settings.line_1 != blank -%}
+                <li><a href="{{ block.settings.link_1 }}">{{ block.settings.line_1 }}</a></li>
+              {%- endif -%}
+              {%- if block.settings.line_2 != blank -%}
+                <li><a href="{{ block.settings.link_2 }}">{{ block.settings.line_2 }}</a></li>
+              {%- endif -%}
+              {%- if block.settings.line_3 != blank -%}
+                <li><a href="{{ block.settings.link_3 }}">{{ block.settings.line_3 }}</a></li>
+              {%- endif -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "about_text",
+      "label": "About Text",
+      "default": "Crafting timeless 925 sterling silver jewellery for the modern woman. Each piece is a celebration of elegance, designed to be treasured forever."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column Title",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column Title",
+          "default": "Contact Us"
+        },
+        {
+          "type": "text",
+          "id": "line_1",
+          "label": "Line 1",
+          "default": "hello@siliq.com"
+        },
+        {
+          "type": "url",
+          "id": "link_1",
+          "label": "Link 1"
+        },
+        {
+          "type": "text",
+          "id": "line_2",
+          "label": "Line 2",
+          "default": "+1 (234) 567-890"
+        },
+        {
+          "type": "url",
+          "id": "link_2",
+          "label": "Link 2"
+        },
+        {
+          "type": "text",
+          "id": "line_3",
+          "label": "Line 3",
+          "default": "123 Silver Street, NY"
+        },
+        {
+          "type": "url",
+          "id": "link_3",
+          "label": "Link 3"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

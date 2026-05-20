@@ -1,0 +1,104 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "heading": "Timeless Elegance",
+            "subheading": "Discover our exquisite collection of 925 sterling silver jewellery, handcrafted for the modern woman.",
+            "button_label": "Shop Collection",
+            "button_style": "btn-primary"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "heading": "New Arrivals",
+            "subheading": "Explore our latest designs featuring delicate silver pieces adorned with precious stones.",
+            "button_label": "Explore Now",
+            "button_style": "btn-gold"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "heading": "925 Silver Collection",
+            "subheading": "Pure elegance meets craftsmanship. Every piece tells a story of beauty and sophistication.",
+            "button_label": "View All",
+            "button_style": "btn-outline"
+          }
+        }
+      },
+      "block_order": ["slide_1", "slide_2", "slide_3"],
+      "settings": {
+        "slide_speed": 5
+      }
+    },
+    "categories": {
+      "type": "categories",
+      "blocks": {
+        "cat_1": { "type": "category", "settings": { "title": "Rings", "product_count": "24 Products" } },
+        "cat_2": { "type": "category", "settings": { "title": "Necklaces", "product_count": "32 Products" } },
+        "cat_3": { "type": "category", "settings": { "title": "Earrings", "product_count": "28 Products" } },
+        "cat_4": { "type": "category", "settings": { "title": "Bracelets", "product_count": "18 Products" } }
+      },
+      "block_order": ["cat_1", "cat_2", "cat_3", "cat_4"],
+      "settings": {
+        "heading": "Shop by Category",
+        "subheading": "Find the perfect piece for every occasion"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Featured Collection",
+        "subheading": "Our most loved pieces, chosen for their timeless beauty",
+        "products_to_show": 4,
+        "show_view_all": true
+      }
+    },
+    "promo_banner": {
+      "type": "promo-banner",
+      "settings": {
+        "heading": "Crafted with Love",
+        "text": "Each piece in our collection is meticulously handcrafted using the finest 925 sterling silver, ensuring lasting beauty and quality.",
+        "button_label": "Discover More",
+        "button_style": "btn-gold"
+      }
+    },
+    "about_home": {
+      "type": "about-home",
+      "settings": {
+        "heading": "The Art of Silver",
+        "text_1": "At Siliq, we believe that jewellery is more than an accessory — it's an expression of who you are. Our 925 sterling silver collections are designed for the modern woman who appreciates elegance and craftsmanship.",
+        "text_2": "Every piece is carefully crafted by skilled artisans, combining traditional techniques with contemporary design to create jewellery that transcends time.",
+        "button_label": "Our Story"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "test_1": { "type": "testimonial", "settings": { "rating": 5, "quote": "The quality of Siliq jewellery is exceptional. My silver necklace still looks brand new after months of daily wear. Absolutely love it!", "author": "Sarah M." } },
+        "test_2": { "type": "testimonial", "settings": { "rating": 5, "quote": "Beautiful packaging, fast delivery, and the ring exceeded my expectations. Siliq has become my go-to for gifting jewellery.", "author": "Emily R." } },
+        "test_3": { "type": "testimonial", "settings": { "rating": 4, "quote": "I've been looking for affordable luxury silver jewellery and Siliq delivers exactly that. Elegant, timeless, and beautifully made.", "author": "Jessica K." } }
+      },
+      "block_order": ["test_1", "test_2", "test_3"],
+      "settings": {
+        "heading": "What Our Clients Say"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the Siliq Family",
+        "subheading": "Subscribe to receive exclusive offers, new collection launches, and styling tips.",
+        "placeholder": "Enter your email address",
+        "button_label": "Subscribe",
+        "success_message": "Thank you for subscribing!"
+      }
+    }
+  },
+  "order": ["hero", "categories", "featured_collection", "promo_banner", "about_home", "testimonials", "newsletter"]
+}

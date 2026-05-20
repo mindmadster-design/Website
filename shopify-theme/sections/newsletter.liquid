@@ -1,0 +1,67 @@
+<section class="newsletter">
+  <div class="container">
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.subheading }}</p>
+
+    {%- form 'customer', id: 'newsletter-form', class: 'newsletter-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <input type="email"
+             name="contact[email]"
+             placeholder="{{ section.settings.placeholder }}"
+             required
+             autocomplete="email"
+             aria-label="{{ section.settings.placeholder }}">
+      <button type="submit">{{ section.settings.button_label }}</button>
+    {%- endform -%}
+
+    {%- if form.posted_successfully? -%}
+      <p style="margin-top: 15px; color: var(--gold); font-family: 'Montserrat', sans-serif; font-size: 0.9rem;">
+        {{ section.settings.success_message }}
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join the Siliq Family"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Subscribe to receive exclusive offers, new collection launches, and styling tips."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Email Placeholder",
+      "default": "Enter your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success Message",
+      "default": "Thank you for subscribing!"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

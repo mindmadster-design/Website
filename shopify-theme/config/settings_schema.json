@@ -1,0 +1,193 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Siliq",
+    "theme_version": "1.0.0",
+    "theme_author": "Siliq",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Primary Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_pink",
+        "label": "Pink",
+        "default": "#f5e6f0"
+      },
+      {
+        "type": "color",
+        "id": "color_pink_dark",
+        "label": "Pink Dark",
+        "default": "#e8c4d8"
+      },
+      {
+        "type": "color",
+        "id": "color_pink_light",
+        "label": "Pink Light",
+        "default": "#fdf2f9"
+      },
+      {
+        "type": "color",
+        "id": "color_silver",
+        "label": "Silver",
+        "default": "#c0c0c0"
+      },
+      {
+        "type": "color",
+        "id": "color_silver_light",
+        "label": "Silver Light",
+        "default": "#e8e8e8"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Gold",
+        "default": "#b8860b"
+      },
+      {
+        "type": "color",
+        "id": "color_gold_light",
+        "label": "Gold Light",
+        "default": "#d4a843"
+      },
+      {
+        "type": "color",
+        "id": "color_black",
+        "label": "Black",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "color",
+        "id": "color_black_light",
+        "label": "Black Light",
+        "default": "#333333"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "label": "Heading Font",
+        "default": "cormorant_garamond_n5"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Body Font",
+        "default": "montserrat_n4"
+      }
+    ]
+  },
+  {
+    "name": "Announcement Bar",
+    "settings": [
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Announcement Text",
+        "default": "Free Shipping on Orders Over $150"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_announcement",
+        "label": "Show Announcement Bar",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo Image"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo Width (px)",
+        "min": 50,
+        "max": 300,
+        "step": 10,
+        "default": 150,
+        "unit": "px"
+      },
+      {
+        "type": "text",
+        "id": "logo_text",
+        "label": "Logo Text (if no image)",
+        "default": "SILIQ"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Social Media Links"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest",
+        "label": "Pinterest URL"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter",
+        "label": "Twitter/X URL"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32x32px recommended"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart Type",
+        "options": [
+          { "value": "drawer", "label": "Drawer" },
+          { "value": "page", "label": "Page" }
+        ],
+        "default": "page"
+      }
+    ]
+  }
+]

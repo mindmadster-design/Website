@@ -1,0 +1,35 @@
+{
+  "current": {
+    "color_pink": "#f5e6f0",
+    "color_pink_dark": "#e8c4d8",
+    "color_pink_light": "#fdf2f9",
+    "color_silver": "#c0c0c0",
+    "color_silver_light": "#e8e8e8",
+    "color_gold": "#b8860b",
+    "color_gold_light": "#d4a843",
+    "color_black": "#1a1a1a",
+    "color_black_light": "#333333",
+    "type_heading_font": "cormorant_garamond_n5",
+    "type_body_font": "montserrat_n4",
+    "announcement_text": "Free Shipping on Orders Over $150",
+    "show_announcement": true,
+    "logo_text": "SILIQ",
+    "logo_width": 150,
+    "social_facebook": "",
+    "social_instagram": "",
+    "social_pinterest": "",
+    "social_tiktok": "",
+    "social_twitter": "",
+    "cart_type": "page",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>
+    {%- if page_title -%}
+      {{ page_title }} - {{ shop.name }}
+    {%- else -%}
+      {{ shop.name }}
+    {%- endif -%}
+  </title>
+
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  {% render 'meta-tags' %}
+
+  {{ content_for_header }}
+
+  {%- liquid
+    assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
+    assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
+  -%}
+
+  {% style %}
+    {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+    {{ settings.type_body_font | font_face: font_display: 'swap' }}
+
+    :root {
+      --pink: {{ settings.color_pink }};
+      --pink-dark: {{ settings.color_pink_dark }};
+      --pink-light: {{ settings.color_pink_light }};
+      --silver: {{ settings.color_silver }};
+      --silver-light: {{ settings.color_silver_light }};
+      --gold: {{ settings.color_gold }};
+      --gold-light: {{ settings.color_gold_light }};
+      --black: {{ settings.color_black }};
+      --black-light: {{ settings.color_black_light }};
+      --white: #ffffff;
+      --gray: #f8f8f8;
+      --text: #333333;
+      --text-light: #666666;
+      --border: #e0e0e0;
+      --shadow: rgba(0,0,0,0.08);
+      --transition: all 0.3s ease;
+
+      --font-heading: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+      --font-body: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    }
+  {% endstyle %}
+
+  {{ 'style.css' | asset_url | stylesheet_tag }}
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+</head>
+<body class="template-{{ template.name }}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix }}{% endif %}">
+
+  <a class="skip-to-content-link visually-hidden" href="#MainContent">
+    {{ 'accessibility.skip_to_text' | t }}
+  </a>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <span>{{ settings.announcement_text }}</span>
+      <div>
+        <a href="{{ routes.account_url }}">{{ 'customer.account.title' | t }}</a> |
+        <a href="/pages/wishlist">{{ 'general.wishlist' | t }}</a> |
+        <a href="{{ routes.root_url }}pages/contact">{{ 'general.help' | t }}</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  {% section 'header' %}
+
+  <main id="MainContent" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  <!-- Footer -->
+  {% section 'footer' %}
+
+  <!-- Cart Drawer (optional) -->
+  {% section 'cart-drawer' %}
+
+  {{ 'main.js' | asset_url | script_tag }}
+</body>
+</html>

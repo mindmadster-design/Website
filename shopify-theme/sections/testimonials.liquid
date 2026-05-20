@@ -1,0 +1,101 @@
+<section class="testimonials">
+  <div class="container">
+    <div class="section-title">
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      {%- for block in section.blocks -%}
+        <div class="testimonial-card" {{ block.shopify_attributes }}>
+          <div class="stars">
+            {%- for i in (1..block.settings.rating) -%}
+              <i class="fas fa-star"></i>
+            {%- endfor -%}
+            {%- assign empty_stars = 5 | minus: block.settings.rating -%}
+            {%- for i in (1..empty_stars) -%}
+              <i class="far fa-star"></i>
+            {%- endfor -%}
+          </div>
+          <p>"{{ block.settings.quote }}"</p>
+          <span class="author">— {{ block.settings.author }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What Our Clients Say"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "The quality of Siliq jewellery is exceptional. My silver necklace still looks brand new after months of daily wear."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Sarah M."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "The quality of Siliq jewellery is exceptional. My silver necklace still looks brand new after months of daily wear. Absolutely love it!",
+            "author": "Sarah M."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Beautiful packaging, fast delivery, and the ring exceeded my expectations. Siliq has become my go-to for gifting jewellery.",
+            "author": "Emily R."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 4,
+            "quote": "I've been looking for affordable luxury silver jewellery and Siliq delivers exactly that. Elegant, timeless, and beautifully made.",
+            "author": "Jessica K."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
