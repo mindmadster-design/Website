@@ -10,6 +10,11 @@
 </head>
 <body>
 
+  <!-- Preloader -->
+  <div class="preloader">
+    <div class="preloader-logo">S<span>ILIQ</span></div>
+  </div>
+
   <!-- Top Bar -->
   <div class="top-bar">
     <div class="container">
@@ -56,7 +61,7 @@
   </section>
 
   <!-- Product Detail -->
-  <section class="product-detail">
+  <section class="product-detail" data-reveal="up">
     <div class="container">
       <div class="product-detail-layout">
         <!-- Product Gallery -->
@@ -124,9 +129,9 @@
   <section style="padding: 60px 0; background: var(--gray);">
     <div class="container">
       <div style="display: flex; gap: 30px; border-bottom: 2px solid var(--border); margin-bottom: 30px;">
-        <button class="tab-btn active" onclick="showTab('description')" style="padding: 15px 25px; background: none; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--gold); margin-bottom: -2px; color: var(--black);">Description</button>
-        <button class="tab-btn" onclick="showTab('details')" style="padding: 15px 25px; background: none; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light);">Details</button>
-        <button class="tab-btn" onclick="showTab('reviews')" style="padding: 15px 25px; background: none; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light);">Reviews (24)</button>
+        <button class="tab-btn active" onclick="showTab('description', event)" style="padding: 15px 25px; background: none; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--gold); margin-bottom: -2px; color: var(--black);">Description</button>
+        <button class="tab-btn" onclick="showTab('details', event)" style="padding: 15px 25px; background: none; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light);">Details</button>
+        <button class="tab-btn" onclick="showTab('reviews', event)" style="padding: 15px 25px; background: none; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light);">Reviews (24)</button>
       </div>
 
       <div id="tab-description" class="tab-content">
@@ -309,7 +314,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2024 Siliq. All Rights Reserved. Handcrafted with <i class="fas fa-heart" style="color: var(--gold);"></i></p>
+        <p>&copy; <span class="copyright-year">2024</span> Siliq. All Rights Reserved. Handcrafted with <i class="fas fa-heart" style="color: var(--gold);"></i></p>
       </div>
     </div>
   </footer>

@@ -10,6 +10,11 @@
 </head>
 <body>
 
+  <!-- Preloader -->
+  <div class="preloader">
+    <div class="preloader-logo">S<span>ILIQ</span></div>
+  </div>
+
   <!-- Top Bar -->
   <div class="top-bar">
     <div class="container">
@@ -46,48 +51,37 @@
   </header>
 
 
-  <!-- Hero Slider -->
+
+  <!-- Video Hero Section -->
   <section class="hero">
-    <div class="hero-slide active" style="background: url('https://images.unsplash.com/photo-1515562141589-67f0d7d12e5f?w=1600') center/cover no-repeat;">
-      <div class="overlay"></div>
-      <div class="hero-content">
-        <h1>Timeless Elegance</h1>
-        <p>Discover our exquisite collection of 925 sterling silver jewellery, handcrafted for the modern woman.</p>
-        <a href="shop.html" class="btn btn-primary">Shop Collection</a>
-      </div>
+    <div class="hero-video-container">
+      <video autoplay muted loop playsinline>
+        <source src="https://cdn.pixabay.com/video/2024/01/25/198110-906392825_large.mp4" type="video/mp4">
+      </video>
     </div>
-    <div class="hero-slide" style="background: url('https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=1600') center/cover no-repeat;">
-      <div class="overlay"></div>
-      <div class="hero-content">
-        <h1>New Arrivals</h1>
-        <p>Explore our latest designs featuring delicate silver pieces adorned with precious stones.</p>
-        <a href="shop.html" class="btn btn-gold">Explore Now</a>
-      </div>
+    <div class="hero-video-overlay"></div>
+    <div class="hero-video-content">
+      <h1>Timeless Elegance</h1>
+      <p>Discover our exquisite collection of 925 sterling silver jewellery</p>
+      <a href="shop.html" class="btn btn-white">Explore Collection</a>
     </div>
-    <div class="hero-slide" style="background: url('https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=1600') center/cover no-repeat;">
-      <div class="overlay"></div>
-      <div class="hero-content">
-        <h1>925 Silver Collection</h1>
-        <p>Pure elegance meets craftsmanship. Every piece tells a story of beauty and sophistication.</p>
-        <a href="shop.html" class="btn btn-outline">View All</a>
-      </div>
-    </div>
-    <div class="hero-nav">
-      <span class="dot active" data-slide="0"></span>
-      <span class="dot" data-slide="1"></span>
-      <span class="dot" data-slide="2"></span>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
     </div>
   </section>
 
+  <!-- Elegant Divider -->
+  <div class="section-divider"></div>
 
   <!-- Categories Section -->
-  <section class="categories">
+  <section class="categories" data-reveal="up">
     <div class="container">
       <div class="section-title">
-        <h2>Shop by Category</h2>
+        <h2 class="heading-animate">Shop by Category</h2>
         <p>Find the perfect piece for every occasion</p>
       </div>
-      <div class="categories-grid">
+      <div class="categories-grid reveal-stagger" data-reveal="stagger">
         <a href="shop.html" class="category-card">
           <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600" alt="Rings">
           <div class="category-overlay">
@@ -121,15 +115,18 @@
   </section>
 
 
+  <!-- Elegant Divider -->
+  <div class="section-divider"></div>
+
   <!-- Featured Products -->
-  <section class="featured">
+  <section class="featured" data-reveal="up">
     <div class="container">
       <div class="section-title">
-        <h2>Featured Collection</h2>
+        <h2 class="heading-animate">Featured Collection</h2>
         <p>Our most loved pieces, chosen for their timeless beauty</p>
       </div>
       <div class="products-grid">
-        <div class="product-card">
+        <div class="product-card" data-reveal="up">
           <div class="product-image">
             <span class="product-badge badge-new">New</span>
             <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=400" alt="Silver Ring">
@@ -146,7 +143,7 @@
             <div class="product-price">$89.00</div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-reveal="up">
           <div class="product-image">
             <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=400" alt="Silver Necklace">
             <div class="product-actions">
@@ -162,7 +159,7 @@
             <div class="product-price">$125.00</div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-reveal="up">
           <div class="product-image">
             <span class="product-badge badge-sale">Sale</span>
             <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400" alt="Silver Earrings">
@@ -179,7 +176,7 @@
             <div class="product-price"><span class="old-price">$160.00</span> $120.00</div>
           </div>
         </div>
-        <div class="product-card">
+        <div class="product-card" data-reveal="up">
           <div class="product-image">
             <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400" alt="Silver Bracelet">
             <div class="product-actions">
@@ -200,23 +197,26 @@
   </section>
 
 
+  <!-- Elegant Divider -->
+  <div class="section-divider"></div>
+
   <!-- Promo Banner -->
-  <section class="promo-banner">
+  <section class="promo-banner" data-reveal="scale">
     <div class="container">
-      <h2>Crafted with Love</h2>
+      <h2 class="heading-animate">Crafted with Love</h2>
       <p>Each piece in our collection is meticulously handcrafted using the finest 925 sterling silver, ensuring lasting beauty and quality.</p>
-      <a href="shop.html" class="btn btn-gold">Discover More</a>
+      <a href="shop.html" class="btn btn-gold shimmer-hover">Discover More</a>
     </div>
   </section>
 
   <!-- About Home Section -->
   <section class="about-home">
     <div class="container">
-      <div class="about-home-image">
+      <div class="about-home-image" data-reveal="left">
         <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600" alt="Siliq Jewellery Workshop">
       </div>
-      <div class="about-home-text">
-        <h2>The Art of Silver</h2>
+      <div class="about-home-text" data-reveal="right">
+        <h2 class="heading-animate">The Art of Silver</h2>
         <p>At Siliq, we believe that jewellery is more than an accessory — it's an expression of who you are. Our 925 sterling silver collections are designed for the modern woman who appreciates elegance and craftsmanship.</p>
         <p>Every piece is carefully crafted by skilled artisans, combining traditional techniques with contemporary design to create jewellery that transcends time.</p>
         <a href="about.html" class="btn btn-outline" style="margin-top: 20px;">Our Story</a>
@@ -224,28 +224,31 @@
     </div>
   </section>
 
+  <!-- Elegant Divider -->
+  <div class="section-divider"></div>
+
   <!-- Testimonials -->
-  <section class="testimonials">
+  <section class="testimonials" data-reveal="up">
     <div class="container">
       <div class="section-title">
         <h2>What Our Clients Say</h2>
       </div>
       <div class="testimonials-grid">
-        <div class="testimonial-card">
+        <div class="testimonial-card" data-reveal="up">
           <div class="stars">
             <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
           </div>
           <p>"The quality of Siliq jewellery is exceptional. My silver necklace still looks brand new after months of daily wear. Absolutely love it!"</p>
           <span class="author">— Sarah M.</span>
         </div>
-        <div class="testimonial-card">
+        <div class="testimonial-card" data-reveal="up">
           <div class="stars">
             <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
           </div>
           <p>"Beautiful packaging, fast delivery, and the ring exceeded my expectations. Siliq has become my go-to for gifting jewellery."</p>
           <span class="author">— Emily R.</span>
         </div>
-        <div class="testimonial-card">
+        <div class="testimonial-card" data-reveal="up">
           <div class="stars">
             <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
           </div>
@@ -258,7 +261,7 @@
 
 
   <!-- Newsletter -->
-  <section class="newsletter">
+  <section class="newsletter" data-reveal="up">
     <div class="container">
       <h2>Join the Siliq Family</h2>
       <p>Subscribe to receive exclusive offers, new collection launches, and styling tips.</p>
@@ -313,7 +316,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2024 Siliq. All Rights Reserved. Handcrafted with <i class="fas fa-heart" style="color: var(--gold);"></i></p>
+        <p>&copy; <span class="copyright-year">2024</span> Siliq. All Rights Reserved. Handcrafted with <i class="fas fa-heart" style="color: var(--gold);"></i></p>
       </div>
     </div>
   </footer>
